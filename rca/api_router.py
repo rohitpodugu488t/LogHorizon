@@ -28,33 +28,45 @@ configs = _load_config()
 def get_chat_completion(messages, temperature: Optional[float] = None, tools=None, parallel_tool_calls: bool = False):
     from openai import OpenAI
 
-    if temperature is None:
-        temperature = configs["TEMPERATURE"]
+    if temperature is None or temperature != 1:
+        temperature = 1
 
-    client_args = {"api_key": configs["API_KEY"]}
+
+    client_args = {"api_key": configs["API_KEY"], "timeout": 1800.0}
     if configs["API_BASE"]:
         client_args["base_url"] = configs["API_BASE"]
     client = OpenAI(**client_args)
 
     request_args: Dict[str, Any] = {
         "model": configs["MODEL"],
-        "messages": messages,
+        "input": messages,
         "temperature": temperature,
+        "reasoning": {"effort": "medium"},
+        "stream": True,
     }
     if tools:
         request_args["tools"] = tools
-        request_args["parallel_tool_calls"] = parallel_tool_calls
 
     for _ in range(3):
         try:
-            return client.chat.completions.create(**request_args).choices[0].message.content
+            print("Streaming from Savant...", end="", flush=True)
+            full_text = []
+            stream = client.responses.create(**request_args)
+            for event in stream:
+                if getattr(event, "type", "") == "response.output_text.delta":
+                    full_text.append(event.delta)
+                    print(".", end="", flush=True)
+            print(" Done!")
+            return "".join(full_text)
         except Exception as e:
-            print(e)
+            print(f"\nError: {e}")
             if "429" in str(e):
-                print("Rate limit exceeded. Waiting for 1 second.")
-                time.sleep(1)
+                print("Rate limit exceeded. Waiting for 2 seconds.")
+                time.sleep(2)
                 continue
             raise e
+
+
 
 if __name__ == "__main__":
     print(f"Model: {configs['MODEL']}")

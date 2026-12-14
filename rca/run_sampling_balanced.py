@@ -120,9 +120,7 @@ def extract_period_data(df_list:list, data_type:str, target_timestamp:int, sampl
     extracted_data = ""
     for fname, df_file in df_list:
 
-        if data_type == "metric" and len(selected_kpi) >= selected_kpi_len:
-            logger.info(f"Selected KPI number ({len(selected_kpi)}) have reached the limit: {selected_kpi_len}")
-            break
+        
         
         if "timestamp" in df_file.columns:
             col = "timestamp"
@@ -148,7 +146,7 @@ def extract_period_data(df_list:list, data_type:str, target_timestamp:int, sampl
             schema = filtered_df.columns
             extracted_data = extracted_data + f'\n\n#### {fname}'
             extracted_data = extracted_data + f' Schema: '  + ','.join(schema) + '\n'
-            resampled_df = filtered_df.groupby(filtered_df[col] // (sample_interval/5)).first()
+            resampled_df = filtered_df
             if resampled_df.empty:
                 extracted_data = extracted_data + "DATA NOT AVAILABLE\n"
             else:
@@ -220,20 +218,9 @@ def extract_period_data(df_list:list, data_type:str, target_timestamp:int, sampl
                 logger.error("There is no 'name' or 'serviceName' indicating the kpi_name of the data entries")
                 raise IndexError
             
-            if kpi_field_name == 'name' or kpi_field_name == 'kpi_name':
-                if len(filtered_df[kpi_field_name].unique()) > 0:
-                    kpi = random.choice(filtered_df[kpi_field_name].unique())
-                    while kpi in selected_kpi:
-                        kpi = random.choice(filtered_df[kpi_field_name].unique())
-                    selected_kpi.add(kpi)
-                    filtered_df = filtered_df[filtered_df[kpi_field_name] == kpi]
-                else:
-                    continue
-            elif kpi_field_name == 'serviceName' or kpi_field_name == 'tc' or kpi_field_name == 'service':
-                if kpi_field_name not in selected_kpi:
-                    selected_kpi.add(kpi_field_name)
-                else:
-                    continue
+            for k in filtered_df[kpi_field_name].unique():
+                selected_kpi.add(k)
+
             filtered_df["group"] = filtered_df[col].apply(lambda x: x // sample_interval)
             if 'cmdb_id' not in filtered_df.columns:
                 filtered_df["resource_name"] = filtered_df[kpi_field_name]
@@ -252,7 +239,7 @@ def extract_period_data(df_list:list, data_type:str, target_timestamp:int, sampl
             extracted_data = extracted_data + f' Schema: '  + ','.join([s for s in schema if s != col]) + '\n'
             resource_grouped_df = filtered_df.groupby("resource_name")
             for resource_name, resource_df in resource_grouped_df:
-                resampled_df = resource_df.groupby(resource_df[col] // sample_interval).first()
+                resampled_df = resource_df
                 for field in resampled_df.columns:
                     if resampled_df[field].dtype in [float, "float64"]:
                         resampled_df[field] = resampled_df[field].apply(lambda x: round(x, 2))
@@ -369,15 +356,15 @@ def main(args):
             new_kpi = ""
             period_data['metric'] = ""
             logger.info(f"Sampling Started.")
-            while len(selected_kpi) < selected_kpi_len:
-                new_kpi, selected_kpi = extract_period_data(deepcopy(df_dict[date_time]["metric"]),
-                                                                    "metric",
-                                                                    timestamp,
-                                                                    sample_interval=args.sample_interval,
-                                                                    selected_kpi=selected_kpi,
-                                                                    selected_kpi_len=selected_kpi_len
-                                                                    )
-                period_data['metric'] += new_kpi
+            new_kpi, selected_kpi = extract_period_data(deepcopy(df_dict[date_time]["metric"]),
+                                                        "metric",
+                                                        timestamp,
+                                                        sample_interval=args.sample_interval,
+                                                        selected_kpi=selected_kpi,
+                                                        selected_kpi_len=selected_kpi_len
+                                                        )
+            period_data['metric'] += new_kpi
+
             logger.info(f"Selected KPI number: {len(selected_kpi)}\tLimit: {selected_kpi_len}")
             
             logger.info(f"Sampling Finished. Total tokens: {sum([len(tokenizer.encode(data)) for data in period_data.values()])}")
