@@ -1,0 +1,234 @@
+{
+  "case": {
+    "dataset": "Bank",
+    "row_id": 18,
+    "task_type": "task_6",
+    "incident_datetime": "2021-03-09 13:10:00",
+    "window_start": 1615266000,
+    "window_end": 1615267800,
+    "partition": "2021_03_09",
+    "ground_truth": {
+      "component": "MG02",
+      "reason": "network packet loss"
+    },
+    "prediction": {
+      "component": "MG02",
+      "reason": "network packet loss",
+      "timestamp": null
+    },
+    "score": 1.0
+  },
+  "run": {
+    "tag": "r6b_dev_row018_r01",
+    "uid": "2026-12-16_12-16-05",
+    "serialization": "e0",
+    "sample_interval_seconds": 5,
+    "model": "subq-savant-1.4",
+    "reasoning_effort": "high",
+    "response_id": "resp_01a27d9c324b7331b3d13ce72d9a7815",
+    "response_status": "completed",
+    "attempt": 1,
+    "duration_seconds": 343.527,
+    "event_counts": {
+      "response.completed": 1,
+      "response.content_part.added": 1,
+      "response.content_part.done": 1,
+      "response.created": 1,
+      "response.output_item.added": 2,
+      "response.output_item.done": 2,
+      "response.output_text.delta": 4,
+      "response.output_text.done": 1
+    }
+  },
+  "usage": {
+    "cached_input_tokens": 0,
+    "input_tokens": 3895417,
+    "output_tokens": 13694,
+    "reasoning_tokens": 13673,
+    "total_tokens": 3909111
+  },
+  "prompt": {
+    "sha256": "3e9e93dc4e5e10fbe422ab7a319ebcf2ad1e5797c3df73855e94f3234f19b7ea",
+    "bytes": 8282750,
+    "local_full_prompt_tokens": 3776726,
+    "local_telemetry_tokens": 3775928,
+    "request_artifact": "artifacts/mg02_request.txt"
+  },
+  "telemetry": {
+    "log_records": 71603,
+    "metric_records": 26019,
+    "kpi_count": 368,
+    "trace_ids": 360,
+    "trace_spans": 8745,
+    "source_files": [
+      "log_service.csv",
+      "metric_app.csv",
+      "metric_container.csv",
+      "trace_span.csv"
+    ]
+  },
+  "samples": {
+    "logs": [
+      "1615266000,IPAddress \"POST /UOCP/person/ServiceTest1.json HTTP/1.1\" 200 82 \"-\" \"k6/0.29.0 (api_url 24583 0",
+      "1615266000,IPAddress \"POST /UOCP/person/ServiceTest10.json HTTP/1.1\" 200 257 \"-\" \"k6/0.29.0 (api_url 25838 0",
+      "1615266000,IPAddress \"POST /UOCP/person/ServiceTest3.json HTTP/1.1\" 200 230 \"-\" \"k6/0.29.0 (api_url 15789 0",
+      "1615266000,IPAddress \"POST /UOCP/base/ServiceTest6.json HTTP/1.1\" 200 391 \"-\" \"k6/0.29.0 (api_url 105371 0",
+      "1615266000,IPAddress \"POST /UOCP/person/ServiceTest5.json HTTP/1.1\" 200 253 \"-\" \"k6/0.29.0 (api_url 1085488 1",
+      "1615266000,IPAddress \"POST /UOCP/person/ServiceTest10.json HTTP/1.1\" 200 257 \"-\" \"k6/0.29.0 (api_url 1020819 1",
+      "1615266000,IPAddress \"POST /UOCP/base/ServiceTest7.json HTTP/1.1\" 200 1391 \"-\" \"k6/0.29.0 (api_url 2100030 2",
+      "1615266000,IPAddress \"POST /UOCP/base/ServiceTest7.json HTTP/1.1\" 200 1391 \"-\" \"k6/0.29.0 (api_url 56818 0"
+    ],
+    "metrics": [
+      {
+        "resource": "MG02_JVM-Memory_7779_JVM_Memory_HeapMemoryMax",
+        "values_in_file_order": [
+          "2040135680.0",
+          "2040135680.0",
+          "2040135680.0",
+          "2040135680.0",
+          "2040135680.0",
+          "2040135680.0",
+          "2040135680.0",
+          "2040135680.0"
+        ]
+      },
+      {
+        "resource": "MG02_JVM-Memory_7779_JVM_Memory_HeapMemoryUsage",
+        "values_in_file_order": [
+          "54.52",
+          "43.5",
+          "58.6",
+          "56.84",
+          "29.48",
+          "59.38",
+          "21.89",
+          "47.82"
+        ]
+      },
+      {
+        "resource": "MG02_JVM-Memory_7779_JVM_Memory_HeapMemoryUsed",
+        "values_in_file_order": [
+          "887445712.0",
+          "600323712.0",
+          "1195503152.0",
+          "1159556928.0",
+          "945753336.0",
+          "601504880.0",
+          "1211474536.0",
+          "821620152.0"
+        ]
+      }
+    ],
+    "trace": {
+      "trace_id": "gw0120210309130009167439",
+      "spans": [
+        {
+          "span_id": "21030900016536240442",
+          "parent_id": "369-bcou-in-way1-c514cf35-67330@5342-2f0e487099-4903",
+          "duration": "717",
+          "cmdb_id": "Tomcat02"
+        },
+        {
+          "span_id": "369-bcou-in-way1-c514cf35-67330@5342-2f0e487099-4903",
+          "parent_id": "21030900016536240441",
+          "duration": "718",
+          "cmdb_id": "IG02"
+        },
+        {
+          "span_id": "21030900016536240443",
+          "parent_id": "21030900016536240442",
+          "duration": "0",
+          "cmdb_id": "Tomcat02"
+        },
+        {
+          "span_id": "21030900016536240441",
+          "parent_id": "21030900016536240441",
+          "duration": "718",
+          "cmdb_id": "IG02"
+        },
+        {
+          "span_id": "21030900016536240444",
+          "parent_id": "21030900016536240442",
+          "duration": "0",
+          "cmdb_id": "Tomcat02"
+        },
+        {
+          "span_id": "21030900016536240445",
+          "parent_id": "21030900016536240442",
+          "duration": "0",
+          "cmdb_id": "Tomcat02"
+        },
+        {
+          "span_id": "21030900016536240446",
+          "parent_id": "21030900016536240442",
+          "duration": "0",
+          "cmdb_id": "Tomcat02"
+        },
+        {
+          "span_id": "21030900016536240447",
+          "parent_id": "21030900016536240442",
+          "duration": "0",
+          "cmdb_id": "Tomcat02"
+        },
+        {
+          "span_id": "21030900016536240448",
+          "parent_id": "21030900016536240442",
+          "duration": "0",
+          "cmdb_id": "Tomcat02"
+        },
+        {
+          "span_id": "369-bcou-st-c514cf38-85496@2605-2f0e48707e-170358",
+          "parent_id": "21030900016536240442",
+          "duration": "7",
+          "cmdb_id": "Tomcat02"
+        },
+        {
+          "span_id": "369-bcou-dle-way1-c514cf31-96790@1019-2f0e487080-111417",
+          "parent_id": "21030900016536121030",
+          "duration": "6",
+          "cmdb_id": "MG02"
+        },
+        {
+          "span_id": "21030900016536121030",
+          "parent_id": "369-bcou-st-c514cf38-85496@2605-2f0e48707e-170358",
+          "duration": "6",
+          "cmdb_id": "MG02"
+        },
+        {
+          "span_id": "21030900016536240449",
+          "parent_id": "21030900016536240442",
+          "duration": "703",
+          "cmdb_id": "Tomcat02"
+        },
+        {
+          "span_id": "21030900016536240450",
+          "parent_id": "21030900016536240442",
+          "duration": "0",
+          "cmdb_id": "Tomcat02"
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "required_elements": [
+      "component",
+      "reason"
+    ],
+    "matched_elements": 2,
+    "strict_exact": 1.0,
+    "mean_fractional": 1.0,
+    "at_least_one": 1.0,
+    "passed": [
+      "MG02",
+      "network packet loss"
+    ],
+    "failed": []
+  },
+  "provenance": {
+    "dataset": "OpenRCA (Microsoft) Bank subset, ICLR 2025",
+    "result_csv": "test/result/Bank/balanced_r6b_dev_row018_r01_direct-subq-savant-1.4.csv",
+    "prompt_file": "test/monitor/Bank/balanced_r6b_dev_row018_r01_direct-subq-savant-1.4/2026-12-16_12-16-05/prompt/2026-12-16_12-16-05_#18-0.txt",
+    "batch_log": "test/monitor/Bank/balanced_r6b_dev_row018_r01_direct-subq-savant-1.4/2026-12-16_12-16-05/batch.log",
+    "note": "Replayed saved execution; no live inference."
+  }
+}

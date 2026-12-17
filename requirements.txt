@@ -1,11 +1,20 @@
-anthropic==0.39.0
-httpx==0.25.2
-ipython==8.17.2
-loguru==0.7.2
-nbformat==5.10.4
-openai==1.54.3
-pandas==1.5.3
-protobuf==5.29.6
-pytz==2022.7
-PyYAML==6.0.2
-tiktoken==0.7.0
+# Runtime dependencies for LogHorizon (Python >= 3.11, tested on 3.14).
+#
+# openai: 3.68.0 is the tested SDK. It provides OpenAI().responses, which is
+# required by rca/api_router.py. The old 1.54.3 pin predates the Responses API.
+openai==3.68.0
+# pandas: 3.1.2 is the tested release and requires Python >= 3.11.
+pandas==3.1.2
+# tiktoken: 0.14.0 provides the gpt-4o encoding used for prompt accounting.
+tiktoken==0.14.0
+loguru==0.8.0
+# nbformat is used by rca/run_agent_standard.py for trajectory notebooks.
+nbformat==5.11.1
+# pytz is imported by main/generate.py.
+pytz==2026.6
+# ipython is needed by tests/test_sandbox_worker.py on the host. The Docker
+# sandbox keeps its own pinned requirements in rca/baseline/rca_agent/sandbox/.
+ipython==9.19.1
+#
+# httpx is intentionally not pinned: openai 3.x depends on httpx2, and no
+# LogHorizon module imports httpx directly.

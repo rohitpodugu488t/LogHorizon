@@ -188,3 +188,8 @@ dataset/
 test/monitor/
 __pycache__/
 *.pyc
+
+# LogHorizon release exclusions
+demo_input_row*/
+# Required demo module is not a Python package lib/
+!demo/src/lib/

@@ -7,6 +7,12 @@ system = """You will be provided with some telemetry data and an issue statement
 
 {data}"""
 
+_E1_GUIDE = """
+
+### SERIALIZATION NOTES (E1)
+Timestamps are Unix epoch seconds (UTC). The issue and incident window use Asia/Shanghai time (UTC+8): add 28800 seconds to compare. CSV headers name every field, and E1 does not drop telemetry rows.
+"""
+
 user = """Now, I need you to provide an root cause analysis to the following question:
 
 ```issue
@@ -43,14 +49,23 @@ class DirectLM:
         self.schema = schema
     
         
-    def run(self, instruction, period_data, sample_interval, logger, max_try=3):
+    def run(self, instruction, period_data, sample_interval, logger, sampling_description=None, serialization_profile="e0", field_notes=None, max_try=3):
         logger.info(f"Objective: {instruction}")
         
-        data = f"""## TELEMETRY DATA (Sampled every {sample_interval/60} min):"""
+        description = sampling_description or f"Sampled every {sample_interval/60} min"
+        data = f"""## TELEMETRY DATA ({description}):"""
         for key in sorted(period_data.keys()):
             value = period_data[key]
+            if not value:
+                value = "DATA NOT AVAILABLE\n"
+            if not value.startswith("\n"):
+                value = "\n" + value
             data += "\n\n" + "".join([f"### {str(key).upper()} DATA", value])
             logger.debug(f"{str(key).upper()} DATA tokens: {len(self.tokenizer.encode(value))}")
+        if serialization_profile == "e1":
+            data += _E1_GUIDE
+        if field_notes:
+            data += field_notes
         info = self.schema
         prompt = [
                     {'role': 'system', 'content': system.format(info=info, data=data)},

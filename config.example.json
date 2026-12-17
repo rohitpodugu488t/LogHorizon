@@ -1,8 +1,8 @@
-﻿{
-  "gemini3pro": {
+{
+  "subq": {
     "model": "subq-savant-1.4",
     "api_key": "YOUR_SUBQ_API_KEY",
     "base_url": "https://api.subq.ai/v1",
-    "temperature": 1.0
+    "reasoning_effort": "high"
   }
 }
